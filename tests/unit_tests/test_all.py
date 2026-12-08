@@ -29,7 +29,6 @@ def read_all_file(filename: str) -> None:
 
 
 class TestAll(unittest.TestCase):
-
     def test_open_not_exists(self) -> None:
         with pytest.raises(FileNotFoundError):
             TsvReader(filename=file_doesnt_exist)
@@ -60,7 +59,6 @@ def write_rows(filename: str) -> None:
 
 
 class TestWriter(unittest.TestCase):
-
     def test_plain_round_trip(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             filename = os.path.join(folder, "out.tsv")

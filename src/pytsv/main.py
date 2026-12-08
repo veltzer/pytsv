@@ -83,10 +83,12 @@ class ParamsForJob:
 
 def check_file(params_for_job: ParamsForJob) -> bool:
     print(f"checking [{params_for_job.input_file}]...")
-    with TsvReader(filename=params_for_job.input_file,
-                   num_fields=params_for_job.num_fields,
-                   validate_all_lines_same_number_of_fields=params_for_job.validate_all_lines_same_number_of_fields,
-                   check_non_ascii=params_for_job.check_non_ascii) as input_file_handle_raw:
+    with TsvReader(
+        filename=params_for_job.input_file,
+        num_fields=params_for_job.num_fields,
+        validate_all_lines_same_number_of_fields=params_for_job.validate_all_lines_same_number_of_fields,
+        check_non_ascii=params_for_job.check_non_ascii,
+    ) as input_file_handle_raw:
         input_file_handle = input_file_handle_raw
         if params_for_job.progress:
             input_file_handle = tqdm.tqdm(input_file_handle)
@@ -177,10 +179,10 @@ def check_columns_unique() -> None:
     ],
 )
 def clean_by_field_num() -> None:
-    with TsvReader(
-        filename=ConfigInputFile.input_file,
-        validate_all_lines_same_number_of_fields=False
-    ) as input_file_handle_raw, TsvWriter(filename=ConfigOutputFile.output_file) as output_file_handle:
+    with (
+        TsvReader(filename=ConfigInputFile.input_file, validate_all_lines_same_number_of_fields=False) as input_file_handle_raw,
+        TsvWriter(filename=ConfigOutputFile.output_file) as output_file_handle,
+    ):
         input_file_handle = input_file_handle_raw
         if ConfigProgress.progress:
             input_file_handle = tqdm.tqdm(input_file_handle, desc=ConfigInputFile.input_file)
@@ -248,8 +250,8 @@ def drop_duplicates_by_columns() -> None:
 def fix_columns() -> None:
     # We need to read the input file WITHOUT assuming that it hasnt problems
     with TsvReader(
-            filename=ConfigInputFile.input_file,
-            check_non_ascii=ConfigTsvReader.check_non_ascii,
+        filename=ConfigInputFile.input_file,
+        check_non_ascii=ConfigTsvReader.check_non_ascii,
     ) as input_file_handle_raw:
         input_file_handle = input_file_handle_raw
         if ConfigProgress.progress:
@@ -292,12 +294,14 @@ def histogram_by_column() -> None:
             current_sum += count
             edge_from = bucket_edges[i]
             edge_to = bucket_edges[i + 1]
-            output_handle.write([
-                str(edge_from),
-                str(edge_to),
-                str(count),
-                str(int(100.0 * current_sum / total)),
-            ])
+            output_handle.write(
+                [
+                    str(edge_from),
+                    str(edge_to),
+                    str(count),
+                    str(int(100.0 * current_sum / total)),
+                ]
+            )
 
 
 @register_endpoint(
@@ -332,11 +336,13 @@ def majority() -> None:
             # p_second = max(p_dict.keys(), key=lambda x: x, closure_dict=p_dict: closure_dict[x])
             p_second = max(p_dict.keys())
             p_count = p_dict[p_second]
-            output_file_handle.write([
-                p_first,
-                str(p_second),
-                str(p_count),
-            ])
+            output_file_handle.write(
+                [
+                    p_first,
+                    str(p_second),
+                    str(p_count),
+                ]
+            )
 
 
 @register_endpoint(
@@ -398,7 +404,7 @@ def remove_quotes() -> None:
             input_file_handle = tqdm.tqdm(input_file_handle)
         for fields in input_file_handle:
             for i in ConfigColumns.columns:
-                if fields[i].startswith("\"") and fields[i].endswith("\"") and len(fields[i]) > 1:
+                if fields[i].startswith('"') and fields[i].endswith('"') and len(fields[i]) > 1:
                     fields[i] = fields[i][1:-1]
             output_file_handle.write(fields)
 
@@ -455,8 +461,10 @@ def join() -> None:
             key = fields[ConfigJoin.hash_key_column]
             value = fields[ConfigJoin.hash_value_column]
             d[key] = value
-    with TsvReader(ConfigInputFile.input_file) as input_file_handle_raw, \
-            TsvWriter(ConfigOutputFile.output_file) as output_file_handle:
+    with (
+        TsvReader(ConfigInputFile.input_file) as input_file_handle_raw,
+        TsvWriter(ConfigOutputFile.output_file) as output_file_handle,
+    ):
         input_file_handle = input_file_handle_raw
         if ConfigProgress.progress:
             input_file_handle = tqdm.tqdm(input_file_handle, desc="reading input and writing output")
@@ -541,10 +549,7 @@ def process_single_file(job_info: JobInfo) -> JobReturnValue:
     logger = logging.getLogger(__name__)
     tsv_writers_dict = {}
     results = {}
-    with TsvReader(
-            filename=job_info.input_file,
-            check_non_ascii=job_info.check_not_ascii
-    ) as input_file_handle_raw:
+    with TsvReader(filename=job_info.input_file, check_non_ascii=job_info.check_not_ascii) as input_file_handle_raw:
         input_file_handle = input_file_handle_raw
         if job_info.progress:
             logger.info("working on [{job_info.input_file}]")
@@ -577,14 +582,17 @@ def process_single_file(job_info: JobInfo) -> JobReturnValue:
 def split_by_columns_parallel() -> None:
     pylogconf.core.setup()
     assert len(ConfigColumns.columns) > 0, "must provide --columns"
-    job_data = [JobInfo(
-        ConfigTsvReader.check_non_ascii,
-        input_file,
-        i,
-        ConfigProgress.progress,
-        ConfigPattern.pattern,
-        ConfigColumns.columns,
-    ) for i, input_file in enumerate(iter(ConfigInputFiles.input_files))]
+    job_data = [
+        JobInfo(
+            ConfigTsvReader.check_non_ascii,
+            input_file,
+            i,
+            ConfigProgress.progress,
+            ConfigPattern.pattern,
+            ConfigColumns.columns,
+        )
+        for i, input_file in enumerate(iter(ConfigInputFiles.input_files))
+    ]
     with concurrent.futures.ProcessPoolExecutor(max_workers=ConfigParallel.jobs) as executor:
         job_return_values: list[JobReturnValue] = list(executor.map(process_single_file, job_data))
     job_return_values.sort(key=lambda u: u.serial)

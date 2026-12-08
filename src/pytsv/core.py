@@ -140,7 +140,6 @@ def is_ascii(s: str) -> bool:
     return all(ord(c) < 128 for c in s)
 
 
-
 def _open_gzip(filename: str, mode: str) -> IO[Any]:
     """Open a gzip file whose lifetime is owned by the caller (closed in close())."""
     # what gzip.open returns depends on the mode, a plain str here: a text
@@ -160,18 +159,15 @@ class TsvWriter:
         mode: str = "wt",
         *,
         throw_exceptions: bool = False,
-
         sanitize: bool = SANITIZE,
         fields_to_clean: list[int] | None = None,
         clean_edges: bool = CLEAN_EDGES,
         sub_trailing: bool = SUB_TRAILING,
         remove_non_ascii: bool = REMOVE_NON_ASCII,
         lower_case: bool = LOWER_CASE,
-
         check_num_fields: bool = CHECK_NUM_FIELDS,
         num_fields: int | None = None,
         convert_to_string: bool = CONVERT_TO_STRING,
-
         do_gzip: bool = DO_GZIP,
         filename_detect: bool = FILENAME_DETECT,
     ) -> None:
@@ -233,11 +229,11 @@ class TsvWriter:
         self.io.close()
 
     def __enter__(self) -> Self:
-        """ method needed to be a context manager """
+        """method needed to be a context manager"""
         return self
 
     def __exit__(self, itype: type[BaseException] | None, value: BaseException | None, traceback: TracebackType | None) -> None:
-        """ method needed to be a context manager """
+        """method needed to be a context manager"""
         self.close()
 
 
@@ -266,7 +262,7 @@ class TsvReader:
         self.line_number = -1
 
     def __next__(self) -> list[str]:
-        """ method needed to be an iterator """
+        """method needed to be an iterator"""
         self.line_number += 1
         line = self.io.readline()
         if not line:
@@ -292,15 +288,15 @@ class TsvReader:
         return fields
 
     def __iter__(self) -> Self:
-        """ method needed to be an iterator """
+        """method needed to be an iterator"""
         return self
 
     def __enter__(self) -> Self:
-        """ method needed to be a context manager """
+        """method needed to be a context manager"""
         return self
 
     def __exit__(self, itype: type[BaseException] | None, value: BaseException | None, traceback: TracebackType | None) -> None:
-        """ method needed to be a context manager """
+        """method needed to be a context manager"""
         self.close()
 
     def close(self) -> None:

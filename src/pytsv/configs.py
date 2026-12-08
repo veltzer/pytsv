@@ -1,5 +1,4 @@
-""" configuration for this project """
-
+"""configuration for this project"""
 
 import multiprocessing
 
@@ -22,11 +21,11 @@ DEFAULT_ENCODING = "utf-8"
 ATTACH_ENCODER = False
 
 
-
 class ConfigInputFiles(Config):
     """
     Parameters to specify input files
     """
+
     input_files = ParamCreator.create_list_str(
         help_string="input files",
     )
@@ -36,6 +35,7 @@ class ConfigNumFields(Config):
     """
     Parameter to config number of fields in a TSV file
     """
+
     num_fields = ParamCreator.create_int_or_none(
         help_string="how many fields should the tsv have",
         default=None,
@@ -46,6 +46,7 @@ class ConfigTsvReader(Config):
     """
     Parameters to configure a TSV reader object
     """
+
     check_non_ascii = ParamCreator.create_bool(
         help_string="check non ascii",
         default=CHECK_NON_ASCII,
@@ -60,6 +61,7 @@ class ConfigParallel(Config):
     """
     Parameters to configure how thing should run in parallel
     """
+
     parallel = ParamCreator.create_bool(
         help_string="do things in parallel?",
         default=False,
@@ -74,6 +76,7 @@ class ConfigInputFile(Config):
     """
     Parameters to specify input file
     """
+
     input_file = ParamCreator.create_existing_file(
         help_string="input file",
     )
@@ -84,6 +87,7 @@ class ConfigFloatingPoint(Config):
     Parameters to select whether to work with floating
     point or not
     """
+
     floating_point = ParamCreator.create_bool(
         help_string="work with floating point?",
         default=True,
@@ -94,6 +98,7 @@ class ConfigMajority(Config):
     """
     Config the parameters for the majority algorithm
     """
+
     input_first_column = ParamCreator.create_int(
         help_string="first column",
     )
@@ -109,6 +114,7 @@ class ConfigProgress(Config):
     """
     Parameters to control progress reporting
     """
+
     progress = ParamCreator.create_bool(
         help_string="do you want progress report",
         default=True,
@@ -119,6 +125,7 @@ class ConfigColumn(Config):
     """
     Parameters to select which column to work on
     """
+
     column = ParamCreator.create_int(
         help_string="column to use (list of numbers separated by comma)",
     )
@@ -128,6 +135,7 @@ class ConfigColumns(Config):
     """
     Parameters to select which columns to use
     """
+
     columns = ParamCreator.create_list_int(
         help_string="columns to use (list of numbers separated by comma)",
     )
@@ -137,6 +145,7 @@ class ConfigAggregateColumns(Config):
     """
     Parameters to select which columns to aggregate
     """
+
     aggregate_columns = ParamCreator.create_list_int(
         help_string="column to aggregate by (list of numbers separated by comma)",
     )
@@ -146,6 +155,7 @@ class ConfigMatchColumns(Config):
     """
     Parameters to select which columns to match by
     """
+
     match_columns = ParamCreator.create_list_int(
         help_string="column to match by (list of numbers separated by comma)",
     )
@@ -155,6 +165,7 @@ class ConfigOutputFile(Config):
     """
     Parameters to configure the output file
     """
+
     output_file = ParamCreator.create_new_file(
         help_string="output file to generate",
     )
@@ -164,6 +175,7 @@ class ConfigTree(Config):
     """
     Parameters to configure the parameters of a tree to show
     """
+
     roots = ParamCreator.create_list_str(
         help_string="roots to output",
     )
@@ -179,6 +191,7 @@ class ConfigCsvToTsv(Config):
     """
     Parameters to control the CSV to TSV conversion process
     """
+
     set_max = ParamCreator.create_bool(
         help_string="""do you want to unset the limit on csv fields \
                 (good for large fielded csv files)""",
@@ -198,6 +211,7 @@ class ConfigBucketNumber(Config):
     """
     Parameters to configure the bucket number for a histogram
     """
+
     bucket_number = ParamCreator.create_int(
         help_string="what column to histogram",
         default=10,
@@ -208,6 +222,7 @@ class ConfigFixTypes(Config):
     """
     Parameters to control which fixes to apply to a TSV file.
     """
+
     clean_edges = ParamCreator.create_bool(
         help_string="remove space before and after",
         default=CLEAN_EDGES,
@@ -230,6 +245,7 @@ class ConfigCheckUnique(Config):
     """
     Configure whether or not to check a column for uniqueness
     """
+
     check_unique = ParamCreator.create_bool(
         help_string="check that the value_column has unique values?",
         default=True,
@@ -240,6 +256,7 @@ class ConfigSampleSize(Config):
     """
     Configure sample size
     """
+
     size = ParamCreator.create_int(
         help_string="what sample size do you need?",
     )
@@ -249,6 +266,7 @@ class ConfigSampleColumn(Config):
     """
     Configuration options for sampling
     """
+
     sample_column = ParamCreator.create_int(
         help_string="what column to sample by",
     )
@@ -258,6 +276,7 @@ class ConfigReplace(Config):
     """
     Configure whether you want replacements or not
     """
+
     replace = ParamCreator.create_bool(
         help_string="allow replacements?",
     )
@@ -267,6 +286,7 @@ class ConfigSampleByColumnOld(Config):
     """
     Parameters to configure the old sample by column algorithm
     """
+
     hits_mode = ParamCreator.create_bool(
         help_string="sample size is hits",
     )
@@ -276,6 +296,7 @@ class ConfigJoin(Config):
     """
     Parameters to configure a TSV join operation
     """
+
     hash_file = ParamCreator.create_existing_file(
         help_string="hash file",
     )
@@ -300,6 +321,7 @@ class ConfigPattern(Config):
     """
     Parameters to configure patterns of files generated
     """
+
     pattern = ParamCreator.create_str(
         help_string="pattern of intermediate generated files",
         default="{key}_{i:04d}.tsv.gz",
@@ -314,6 +336,7 @@ class ConfigSampleByTwoColumns(Config):
     """
     Parameters for the sample by column command
     """
+
     group_column = ParamCreator.create_int(
         help_string="what column to determine group by",
     )
@@ -323,6 +346,7 @@ class ConfigWeightValue(Config):
     """
     Config weight and Value
     """
+
     weight_column = ParamCreator.create_int(
         help_string="what column to determine weight by",
     )
